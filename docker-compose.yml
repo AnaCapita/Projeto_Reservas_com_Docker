@@ -1,0 +1,11 @@
+version: "3.9"
+
+services:
+  reservas-online:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: reservas-online
+    ports:
+      - "4002:80"
+    restart: unless-stopped

@@ -1,0 +1,742 @@
+/* =========================
+   RESET E VARIÁVEIS
+========================= */
+:root {
+  --azul-bebe: #5dade2;
+  --azul-bebe-claro: #ebf5fb;
+  --azul-escuro: #21618c;
+  --cinza-texto: #2c3e50;
+  --cinza-borda: #d6eaf8;
+  --branco: #ffffff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* =========================
+   BODY
+========================= */
+body {
+  background: linear-gradient(135deg, var(--azul-bebe-claro), var(--azul-bebe));
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  color: var(--cinza-texto);
+}
+
+/* =========================
+   HEADER
+========================= */
+header {
+  background-color: var(--azul-bebe);
+  color: var(--branco);
+  padding: 1.5rem 1rem;
+  text-align: center;
+}
+
+header h1 {
+  font-size: 1.8rem;
+}
+
+header p {
+  font-size: 1rem;
+  margin-top: 0.3rem;
+}
+
+/* =========================
+   NAV
+========================= */
+nav ul {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--branco);
+  font-weight: 500;
+  padding: 0.4rem 0.8rem;
+  border-radius: 5px;
+  transition: background 0.3s;
+}
+
+nav a:hover {
+  background-color: rgba(255, 255, 255, 0.25);
+}
+
+nav ul li a.active {
+  background-color: #2563eb;
+  color: #fff;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-weight: bold;
+}
+
+/* =========================
+   MAIN
+========================= */
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem 1rem;
+  gap: 3rem;
+}
+
+/* =========================
+   SEÇÕES
+========================= */
+section {
+  background-color: var(--branco);
+  width: 100%;
+  max-width: 800px;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+  padding: 2rem;
+}
+
+section header h2 {
+  color: var(--azul-escuro);
+  margin-bottom: 0.3rem;
+}
+
+section header p {
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
+  color: var(--cinza-texto);
+}
+
+/* =========================
+   FORMULÁRIO
+========================= */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+fieldset {
+  border: 1px solid var(--cinza-borda);
+  border-radius: 8px;
+  padding: 1rem 1.2rem;
+}
+
+fieldset legend {
+  font-weight: 600;
+  color: var(--azul-escuro);
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.9rem;
+  margin-bottom: 0.7rem;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="date"],
+input[type="time"],
+textarea,
+select {
+  padding: 0.65rem;
+  border-radius: 6px;
+  border: 1px solid var(--cinza-borda);
+  font-size: 0.95rem;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: var(--azul-bebe);
+  box-shadow: 0 0 0 2px rgba(93, 173, 226, 0.3);
+}
+
+/* =========================
+   CHECKBOX
+========================= */
+input[type="checkbox"] {
+  accent-color: var(--azul-bebe);
+  margin-right: 0.4rem;
+}
+
+.checkbox-inline {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.9rem;
+  cursor: pointer;
+  width: fit-content;
+}
+
+.checkbox-inline input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--azul-bebe);
+}
+
+/* =========================
+   FORMULÁRIO DE PERFIL
+========================= */
+
+#perfil form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  width: 100%;
+}
+
+#perfil fieldset {
+  border: 1px solid var(--cinza-borda);
+  border-radius: 8px;
+  padding: 1.2rem;
+  background-color: var(--branco);
+}
+
+#perfil fieldset legend {
+  font-weight: 600;
+  color: var(--azul-escuro);
+}
+
+#perfil label {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.9rem;
+  margin-bottom: 0.7rem;
+}
+
+#perfil input[type="text"],
+#perfil input[type="email"],
+#perfil input[type="tel"],
+#perfil input[type="password"] {
+  padding: 0.65rem;
+  border-radius: 6px;
+  border: 1px solid var(--cinza-borda);
+  font-size: 0.95rem;
+}
+
+#perfil input:focus {
+  outline: none;
+  border-color: var(--azul-bebe);
+  box-shadow: 0 0 0 2px rgba(93, 173, 226, 0.3);
+}
+
+/* =========================
+   BOTÕES
+========================= */
+#perfil button[type="submit"] {
+  background-color: var(--azul-bebe);
+  color: var(--branco);
+  padding: 0.7rem;
+  font-size: 1rem;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+#perfil button[type="submit"]:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* =========================
+   MENSAGENS DE ERRO
+========================= */
+#perfil small {
+  color: red;
+  font-size: 0.8rem;
+  margin-top: 0.2rem;
+}
+
+/* =========================
+   RESPONSIVIDADE
+========================= */
+@media (max-width: 600px) {
+  #perfil form {
+    gap: 1rem;
+  }
+
+  #perfil fieldset {
+    padding: 1rem;
+  }
+
+  #perfil button[type="submit"] {
+    font-size: 0.95rem;
+    padding: 0.6rem;
+  }
+}
+
+/* =========================
+   BOTÕES
+========================= */
+button {
+  padding: 0.7rem;
+  font-size: 1rem;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+button[type="submit"] {
+  background-color: var(--azul-bebe);
+  color: var(--branco);
+}
+
+button[type="reset"] {
+  background-color: var(--azul-bebe-claro);
+  color: var(--azul-escuro);
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* =========================
+   MINHAS RESERVAS
+========================= */
+#lista-reservas {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+#lista-reservas li {
+  background-color: var(--azul-bebe-claro);
+  border-radius: 10px;
+  padding: 1rem 1.2rem;
+  color: var(--cinza-texto);
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+#lista-reservas li:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+#lista-reservas li h3 {
+  margin: 0;
+  color: var(--azul-escuro);
+  font-size: 1rem;
+}
+
+#lista-reservas li p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+#lista-reservas a.btn-nova-reserva {
+  display: inline-block;
+  margin-top: 1rem;
+  text-decoration: none;
+  background-color: var(--azul-bebe);
+  color: var(--branco);
+  padding: 0.6rem 1rem;
+  border-radius: 6px;
+  font-weight: 600;
+  transition: background 0.2s, transform 0.2s;
+}
+
+#lista-reservas a.btn-nova-reserva:hover {
+  background-color: var(--azul-escuro);
+  transform: translateY(-2px);
+}
+
+/* =========================
+   TITULOS COMUNS
+========================= */
+#reservar h2, #calendario h2, #resumo-reserva h2, #minhas-reservas h2 {
+  text-align: center;
+  color: var(--azul-escuro);
+  margin-bottom: 0.5rem;
+}
+
+#reservar p, #calendario p, #resumo-reserva p, #lista-reservas p {
+  text-align: center;
+  font-size: 0.9rem;
+  margin-bottom: 1.5rem;
+}
+
+/* =========================
+   FOOTER
+========================= */
+footer {
+  background-color: var(--azul-escuro);
+  color: var(--branco);
+  text-align: center;
+  padding: 1rem;
+  font-size: 0.85rem;
+  margin-top: 2rem;
+}
+
+/* =========================
+   FULLCALENDAR - BASE
+========================= */
+
+#calendar {
+  background-color: var(--branco);
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+  border: 1px solid var(--cinza-borda);
+}
+
+/* Cabeçalho do calendário */
+.fc-toolbar-title {
+  color: var(--azul-escuro);
+  font-weight: 700;
+  font-size: 1.3rem;
+}
+
+/* Botões anterior / próximo */
+.fc-button {
+  background-color: var(--azul-bebe) !important;
+  border: none !important;
+  color: #fff !important;
+  border-radius: 6px !important;
+  padding: 0.4rem 0.8rem !important;
+  font-weight: 600;
+}
+
+.fc-button:hover {
+  background-color: var(--azul-escuro) !important;
+}
+
+/* =========================
+   DIAS DO MÊS
+========================= */
+
+/* Células dos dias */
+.fc-daygrid-day {
+  transition: background-color 0.2s, box-shadow 0.2s;
+}
+
+/* Dias livres */
+.fc-daygrid-day:not(.fc-day-today):not(.fc-day-past):not(.fc-day-disabled) {
+  background-color: #ecfdf5;
+}
+
+/* Dia atual */
+.fc-day-today {
+  background-color: #e0f2fe !important;
+  border: 2px solid var(--azul-bebe);
+}
+
+/* Hover ao passar o mouse */
+.fc-daygrid-day:hover {
+  background-color: #dbeafe;
+  cursor: pointer;
+}
+
+/* =========================
+   EVENTOS / RESERVAS
+========================= */
+
+.fc-event {
+  background-color: var(--azul-bebe) !important;
+  border: none !important;
+  border-radius: 6px !important;
+  padding: 2px 4px !important;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #fff !important;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+  cursor: pointer;
+}
+
+/* Hover no evento */
+.fc-event:hover {
+  background-color: var(--azul-escuro) !important;
+}
+
+/* Texto do evento */
+.fc-event-title {
+  white-space: normal;
+  line-height: 1.2;
+}
+
+
+/* ================= LEGENDA DO CALENDÁRIO ================= */
+
+.calendar-legend {
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 16px 20px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  max-width: 220px;
+}
+
+.calendar-legend h3 {
+  font-size: 1rem;
+  margin-bottom: 12px;
+  color: #1f2937;
+}
+
+.calendar-legend ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.calendar-legend li {
+  display: flex;
+  align-items: center;
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+  color: #374151;
+}
+
+/* Ícones de estado */
+.calendar-legend li::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  margin-right: 10px;
+}
+
+
+.calendar-legend li.disponivel { background-color: #c0ffcb; border-radius: 20px; }
+.calendar-legend li.indisponivel { background-color: #e74c3c; border-radius: 20px; }
+
+
+
+/* =========================
+   DIAS COM EVENTOS
+========================= */
+
+/* Dias passados (bloqueados) */
+.fc-day-past {
+  background-color: #f2f2f2 !important;
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* Dias futuros disponíveis */
+.fc-day-future {
+  background-color: #c0ffcb !important; /* verde claro */
+}
+
+/* Dias que possuem reservas */
+.fc-day-reservado {
+  background-color: #e74c3c !important; /* vermelho claro */
+}
+
+/* =========================
+   RESPONSIVIDADE
+========================= */
+
+
+@media (max-width: 600px) {
+  .fc-toolbar-title {
+    font-size: 1.1rem;
+  }
+
+  .fc-event {
+    font-size: 0.7rem;
+  }
+}
+
+
+/* =========================
+   HOME / SLIDER
+========================= */
+#home {
+  max-width: 900px;
+  width: 100%;
+  text-align: center;
+}
+
+.slider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.slides {
+  width: 100%;
+  max-width: 500px;
+  position: relative;
+}
+
+.slide {
+  display: none;
+  background: var(--branco);
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+}
+
+.slide.active {
+  display: block;
+}
+
+.slide img {
+  width: 100%;
+  max-height: 220px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 1rem;
+}
+
+.slide h3 {
+  color: var(--azul-escuro);
+  margin-bottom: 0.5rem;
+}
+
+.slide p {
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.slide .btn {
+  display: inline-block;
+  background-color: var(--azul-bebe);
+  color: #fff;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.nav-btn {
+  background: var(--azul-bebe);
+  border: none;
+  color: #fff;
+  font-size: 1.3rem;
+  padding: 0.6rem 0.9rem;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+/* =========================
+   AJUDA
+========================= */
+main section article {
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--cinza-borda);
+}
+
+main section article:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+}
+
+main section article h3 {
+  font-size: 1.2rem;
+  color: var(--azul-escuro);
+  margin-bottom: 0.8rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+main section article p {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 0.8rem;
+  color: var(--cinza-texto);
+}
+
+main section article ul,
+main section article ol {
+  margin-left: 1.5rem;
+  margin-bottom: 0.8rem;
+}
+
+main section article ul li,
+main section article ol li {
+  font-size: 0.95rem;
+  margin-bottom: 0.4rem;
+  line-height: 1.5;
+}
+
+main section article strong {
+  color: var(--azul-escuro);
+  font-weight: 600;
+}
+
+main section article h3 span {
+  font-size: 1.2rem;
+}
+
+main section > header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+main section > header h2 {
+  color: var(--azul-escuro);
+  font-size: 1.6rem;
+  margin-bottom: 0.4rem;
+}
+
+main section > header p {
+  font-size: 0.95rem;
+  color: var(--cinza-texto);
+}
+
+/* =========================
+   RESPONSIVIDADE
+========================= */
+@media (max-width: 480px) {
+  header h1 { font-size: 1.4rem; }
+  section { padding: 1.5rem; }
+  nav ul { flex-direction: column; gap: 0.6rem; }
+  button { font-size: 0.95rem; }
+
+  /* Slider responsivo */
+  .slides { max-width: 100%; }
+  .slide img { max-height: 180px; }
+
+  /* Calendar controls */
+  .calendar-controls { flex-direction: column; }
+  .calendar-controls button { margin-bottom: 0.3rem; }
+}
+
+.estatisticas-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    justify-content: center;
+    margin-top: 1.5rem;
+}
+
+.grafico-card {
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    flex: 1;
+    min-width: 320px;
+    max-width: 500px;
+}
+
+.grafico-card h3 {
+    color: var(--azul-escuro);
+    margin-bottom: 1rem;
+    text-align: center;
+    font-size: 1.3rem;
+}

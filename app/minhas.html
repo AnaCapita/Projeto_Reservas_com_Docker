@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="principal.css">
+    <title>Plataforma de Reservas Online</title>
+</head>
+<body>
+    
+<header class="header">
+    <h1>Plataforma de Reservas</h1>
+    <p>Sistema de Agendamento para Salas e Eventos</p>
+    
+    <p>Bem-vindo, <strong id="nomeUsuario"></strong></p>
+
+    <nav aria-label="Menu principal">
+        <ul>
+            <li><a href="index.html">🏠 Início</a></li>
+            <li><a href="principal.html">Nova Reserva</a></li>
+            <li><a href="#minhas-reservas" class="active">Minhas Reservas</a></li>
+            <li><a href="estatisticas.html">📊 Estatísticas</a></li>
+            <li><a href="ajuda.html">❓ Ajuda</a></li>
+            <li><a href="perfil.html">👤 Perfil</a></li>
+            <li><a href="#" onclick="logout()">🚪 Sair</a></li>
+        </ul>
+</nav>
+</header>
+
+<main>
+    <section id="minhas-reservas">
+        <h2>📋 Minhas Reservas</h2>
+        <p>Gerencie suas reservas ativas</p>
+    
+
+    <ul id="lista-reservas">
+        <li>📭 Nenhuma reserva encontrada</li>
+    </ul>
+   </section>
+
+</main>
+
+<footer class="footer">
+    <p>&copy; 2024 Plataforma de Reservas Online</p>
+    <p>Desenvolvimento de Aplicações Web 1</p>
+</footer>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/locales/pt-br.js"></script>
+<script src="global.js"></script>
+<script src="minhas.js"></script>
+
+</body>
+</html>
+

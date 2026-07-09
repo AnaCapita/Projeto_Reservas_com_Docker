@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plataforma de Reservas Online</title>
+
+  <link rel="stylesheet" href="registro-login.css">
+</head>
+<body>
+
+<header>
+  <h1>Plataforma de Reservas</h1>
+  <p>Sistema de Agendamento para Salas e Eventos</p>
+
+  <nav aria-label="Menu principal">
+    <ul>
+      <li><a href="index.html">🏠 Início</a></li>
+      <li><a href="login.html">🔑 Entrar</a></li>
+      <li><a href="ajuda.html">❓ Ajuda</a></li>
+      <li><a href="perfil.html">👤 Perfil</a></li>
+      
+    </ul>
+  </nav>
+</header>
+
+<main>
+
+  <section id="registro">
+    <h2>Criar Conta</h2>
+    <p>Registe-se para fazer reservas</p>
+
+    <form method="post" novalidate>
+
+      <label>
+        Nome Completo
+        <input type="text" name="nome" id="name" required minlength="3" autocomplete="name" placeholder="Nome Completo (Mínimo 3 Caracteres)">
+      </label>
+
+      <label>
+        Email
+        <input type="email" name="email" id="gmail" required autocomplete="email" placeholder="seugmail@gmail.com">
+      </label>
+
+      <label>
+        Telefone
+        <input type="tel" name="telefone" id="tel" autocomplete="tel" placeholder="923693973">
+      </label>
+
+      <label>
+        Senha
+        <div style="display:flex; align-items:center; gap:8px;">
+          <input type="password" id="senha" name="senha" required minlength="6"
+                autocomplete="new-password" placeholder="******">
+          <button type="button" id="verSenha" aria-label="Mostrar senha">👁️</button>
+        </div>
+      </label>
+
+      <label>
+        Confirmar Senha
+        <div style="display:flex; align-items:center; gap:8px;">
+          <input type="password" id="confirmar_senha" name="confirmar_senha" required minlength="6"
+                autocomplete="new-password" placeholder="******">
+          <button type="button" id="verConfirmar" aria-label="Mostrar senha">👁️</button>
+        </div>
+      </label>
+
+
+      <label class="termos-grid">
+        <span>
+            Aceito os <a href="#">Termos de Uso</a> e a
+            <a href="#">Política de Privacidade</a>
+        </span><input type="checkbox" name="termos" required>
+      </label>
+
+      <button type="submit">Criar Conta</button>
+      <button type="reset">Limpar</button>
+
+    </form>
+
+    <p>
+      Já tem uma conta?
+      <a href="login.html">Faça login</a>
+    </p>
+  </section>
+
+</main>
+
+<footer>
+  <p>&copy; 2026 Plataforma de Reservas Online</p>
+  <p>Desenvolvimento de Aplicações Web I</p>
+</footer>
+
+<script src="registro.js"></script>
+</body>
+</html>

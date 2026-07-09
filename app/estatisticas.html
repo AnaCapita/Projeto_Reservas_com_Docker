@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estatísticas | Plataforma de Reservas</title>
+
+    <link rel="stylesheet" href="principal.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+
+    <style>
+        .estatisticas-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            justify-content: center;
+            margin: 1.5rem 0;
+        }
+
+        .grafico-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            flex: 1;
+            min-width: 320px;
+            max-width: 480px;
+            height: 320px;
+            position: relative;
+            overflow: visible;
+        }
+
+        .grafico-card h3 {
+            margin: 0 0 15px 0;
+            text-align: center;
+            color: var(--azul-escuro);
+            font-size: 1.25rem;
+        }
+
+        .grafico-card canvas {
+            position: absolute;
+            top: 55px;
+            left: 0;
+            right: 0;
+            bottom: 50px;
+            width: 100% !important;
+            height: auto !important;
+        }
+
+        .donut-card {
+            padding-bottom: 2.5rem;
+        }
+
+        .donut-card canvas {
+            bottom: 70px;
+        }
+
+        .no-data {
+            text-align: center;
+            color: #777;
+            font-style: italic;
+            margin: 2rem 0;
+            font-size: 1.1rem;
+        }
+
+        @media (max-width: 768px) {
+            .grafico-card {
+                height: 280px;
+            }
+            .grafico-card canvas {
+                top: 50px;
+                bottom: 60px;
+            }
+            .donut-card canvas {
+                bottom: 80px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <h1>Plataforma de Reservas</h1>
+    <p>Sistema de Agendamento para Salas e Eventos</p>
+    <p>Bem-vindo, <output id="nomeUsuario"></output></p>
+
+    <nav aria-label="Menu principal">
+        <ul>
+            <li><a href="index.html">🏠 Início</a></li>
+            <li><a href="principal.html">📅 Nova Reserva</a></li>
+            <li><a href="minhas.html">📌 Minhas Reservas</a></li>
+            <li><a href="estatisticas.html" class="active">📊 Estatísticas</a></li>
+            <li><a href="ajuda.html">❓ Ajuda</a></li>
+            <li><a href="perfil.html">👤 Perfil</a></li>
+            <li><a href="#" onclick="logout()">🚪 Sair</a></li>
+            </li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+    <section id="estatisticas" aria-labelledby="titulo-estatisticas">
+        <h2 id="titulo-estatisticas">📊 Estatísticas das Minhas Reservas</h2>
+        <p>Visão geral do teu uso das salas e padrões de reserva</p>
+
+        <div class="estatisticas-container">
+
+            <article class="grafico-card">
+                <h3>Salas que mais utilizaste</h3>
+                <canvas id="chart-salas" aria-label="Gráfico de salas mais utilizadas" role="img"></canvas>
+            </article>
+
+            <article class="grafico-card donut-card">
+                <h3>Tipos de eventos mais frequentes</h3>
+                <canvas id="chart-tipos" aria-label="Gráfico de tipos de eventos" role="img"></canvas>
+            </article>
+
+        </div>
+
+        <p id="mensagem-sem-dados" class="no-data" hidden>
+            Ainda não tens reservas suficientes para gerar estatísticas.
+        </p>
+    </section>
+</main>
+
+<footer class="footer">
+    <p>&copy; 2026 Plataforma de Reservas Online</p>
+    <p>Desenvolvimento de Aplicações Web I</p>
+</footer>
+
+
+<script src="global.js"></script>
+<script src="estatisticas.js"></script>
+
+</body>
+</html>

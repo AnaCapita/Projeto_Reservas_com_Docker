@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- FullCalendar -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.css">
+  <!-- CSS principal -->
+  <link rel="stylesheet" href="principal.css">
+  <title>Plataforma de Reservas Online</title>
+</head>
+
+<body>
+  
+
+  <header class="header">
+
+    <h1>Plataforma de Reservas</h1>
+    <p>Sistema de Agendamento para Salas e Eventos</p>
+
+    <p>Bem-vindo, <strong id="nomeUsuario"></strong></p>
+
+    <nav aria-label="Menu principal">
+      <ul>
+        <li><a href="index.html">🏠 Início</a></li>
+        <li><a href="#calendario" class="active">📅 Nova Reserva</a></li>
+        <li><a href="minhas.html">📌 Minhas Reservas</a></li>
+        <li><a href="estatisticas.html">📊 Estatísticas</a></li>
+        <li><a href="ajuda.html">❓ Ajuda</a></li>
+        <li><a href="perfil.html">👤 Perfil</a></li>
+        <li><a href="#" onclick="logout()">🚪 Sair</a></li>
+
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <section id="calendario">
+
+      <h2>📅 Calendário de Reservas</h2>
+      <p>Visualize todas as reservas e disponibilidades</p>
+
+      <section class="calendar-controls">
+
+        <fieldset class="view-selector">
+          <legend>Visualização</legend>
+          <button id="view-month" class="active" type="button">Mês</button>
+          <button id="view-week" type="button">Semana</button>
+          <button id="view-day" type="button">Dia</button>
+        </fieldset><br>
+
+        <aside class="calendar-legend">
+
+          <h3>Legenda</h3>
+          <ul>
+            <li class="disponivel">Disponível</li>
+            <li class="indisponivel">Indisponível</li>
+          </ul>
+        </aside>
+
+      </section>
+    <!-- ================= CALENDÁRIO ================= -->
+      <div id="calendar"></div>
+
+    </section>
+    <!-- ================= NOVA RESERVA ================= -->
+
+    <section id="reservar">
+
+      <h2>🆕 Nova Reserva</h2>
+      <p>Agende um espaço para seu evento</p>
+
+      <form id="form-reserva" novalidate>
+
+        <fieldset>
+          <legend>Informações Básicas</legend>
+
+          <label for="titulo-reserva">Título da Reserva</label>
+          <input type="text" id="titulo-reserva" minlength="5" required>
+
+        </fieldset>
+
+        <fieldset>
+          <legend>Data e Horário</legend>
+
+          <label for="data-reserva">📅 Data</label>
+          <input disabled type="date" id="data-reserva" required>
+
+          <label for="hora-inicio">🕒 Hora Início</label>
+          <input
+            type="time"
+            id="hora-inicio"
+            name="hora-inicio"
+            required
+            min="08:00"
+            max="20:00"
+            step="1800">
+          <div class="error-message" id="hora-inicio-error"></div>
+
+          <label for="hora-fim"> 🕒 Hora Fim</label>
+          <input
+            type="time"
+            id="hora-fim"
+            name="hora-fim"
+            required
+            min="08:30"
+            max="22:00"
+            step="1800">
+          <div class="error-message" id="hora-fim-error"></div>
+
+        </fieldset>
+
+        <fieldset>
+
+          <legend>Sala e Tipo</legend>
+
+          <label for="sala">🏢 Espaço / Sala</label>
+          <select id="sala" required>
+            <option value="">Selecione</option>
+            <option value="sala-a1">Sala A1 (20 pessoas)</option>
+            <option value="sala-a2">Sala A2 (15 pessoas)</option>
+            <option value="sala-b1">Sala B1 (30 pessoas)</option>
+            <option value="sala-b2">Sala B2 (25 pessoas)</option>
+            <option value="auditorio">Auditório (100 pessoas)</option>
+            <option value="sala-reuniao">Sala de Reunião (8 pessoas)</option>
+          </select>
+
+          <label for="tipo-evento">🎯 Tipo de Evento</label>
+          <select id="tipo-evento" name="tipo-evento" required>
+            <option value="">Selecione</option>
+            <option value="reuniao">Reunião</option>
+            <option value="aula">Aula</option>
+            <option value="palestra">Palestra</option>
+            <option value="workshop">Workshop</option>
+            <option value="evento-social">Evento Social</option>
+            <option value="outro">Outro</option>
+          </select>
+
+          <label for="participantes">👥
+            Número de Participantes
+            <span class="hint">(mín. 1 / máx. conforme sala)</span>
+          </label>
+          <input
+            type="number"
+            id="participantes"
+            min="1"
+            max="100"
+            value="1"
+            required>
+
+        </fieldset>
+
+        <fieldset>
+          <legend>🧰 Recursos Necessários</legend>
+
+          <label class="checkbox-inline">
+            <input id="projetor" type="checkbox" value="projetor"> Projetor
+          </label>
+
+          <label class="checkbox-inline">
+            <input id="som" type="checkbox" value="som"> Sistema de Som
+          </label>
+
+          <label class="checkbox-inline">
+            <input id="wifi" type="checkbox" value="wifi"> Wi-Fi
+          </label>
+
+          <label class="checkbox-inline">
+            <input id="quadro-branco" type="checkbox" value="quadro-branco"> Quadro Branco
+          </label>
+
+          <label class="checkbox-inline">
+            <input id="servico-cafe" type="checkbox" value="servico-cafe"> Serviço de Café
+          </label>
+
+          <label for="outro-recurso">Outro</label>
+          <input type="text" id="outro-recurso" placeholder="Diga qual" class="outro-text">
+
+        </fieldset>
+
+        <button type="submit">✅ Confirmar Reserva</button>
+        <button type="reset">🗑️ Cancelar Reserva</button>
+
+      </form>
+    </section>
+  </main>
+
+<footer class="footer">
+
+  <p>&copy; 2026 Plataforma de Reservas Online</p>
+  <p>Desenvolvimento de Aplicações Web I</p>
+
+</footer>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- Moment.js (para manipulação de datas) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>
+    <!-- FullCalendar JS -->
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.js"></script>
+    <!-- Locale Português -->
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/locales/pt-br.js"></script>
+    <script src="global.js"></script>
+    <script src="principal.js"></script>
+
+</body>
+</html>

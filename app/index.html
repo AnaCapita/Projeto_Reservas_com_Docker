@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Plataforma de Reservas | Início</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="principal.css">
+</head>
+
+<body>
+
+<header>
+  <h1>Plataforma de Reservas</h1>
+  <p>Sistema de Agendamento para Salas e Eventos</p>
+
+  <nav aria-label="Menu principal">
+    <ul>
+      <li><a href="index.html" class="active">🏠 Início</a></li>
+      <li><a href="principal.html">📅 Nova Reserva</a></li>
+      <li><a href="minhas.html">📌 Minhas Reservas</a></li>
+      <li><a href="estatisticas.html">📊 Estatísticas</a></li>
+      <li><a href="ajuda.html">❓ Ajuda</a></li>
+      <li><a href="perfil.html">👤 Perfil</a></li>
+      <li><a href="#" onclick="logout()">🚪 Sair</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+
+  <section id="home">
+    <header>
+      <h2>Bem-vindo 👋</h2>
+      <p>Escolha o que deseja fazer</p>
+    </header>
+
+    <div class="slider">
+
+      <button class="nav-btn" id="prev">⬅</button>
+
+      <div class="slides">
+
+        <article class="slide active">
+          <img src="1.png" alt="Calendário de reservas">
+          <h3>Calendário</h3>
+          <p>Visualize datas disponíveis e ocupadas</p>
+          <a href="principal.html" class="btn">Acessar</a>
+        </article>
+
+        <article class="slide">
+          <img src="3.png" alt="Formulário de reserva">
+          <h3>Nova Reserva</h3>
+          <p>Agende um espaço para seu evento</p>
+          <a href="principal.html" class="btn">Reservar</a>
+        </article>
+
+        <article class="slide">
+          <img src="2.png" alt="Minhas reservas">
+          <h3>Minhas Reservas</h3>
+          <p>Veja e gerencie suas reservas</p>
+          <a href="minhas.html" class="btn">Ver Reservas</a>
+        </article>
+
+        <article class="slide">
+          <img src="4.png" alt="Minhas reservas">
+          <h3>Seus Gráficos</h3>
+          <p>Acompanhe as suas reservas em forma de Gráficos</p>
+          <a href="estatisticas.html" class="btn">Ver Reservas</a>
+        </article>
+
+      </div>
+
+      <button class="nav-btn" id="next">➡</button>
+
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>&copy; 2026 Plataforma de Reservas Online</p>
+</footer>
+<script src="global.js"></script>
+<script src="index.js"></script>
+</body>
+</html>

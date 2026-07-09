@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="principal.css">
+
+  <title>Perfil do Usuário - Plataforma de Reservas</title>
+</head>
+<body>
+
+<header class="header">
+  <h1>Plataforma de Reservas</h1>
+  <p>Sistema de Agendamento para Salas e Eventos</p>
+
+  <p>Bem-vindo, <strong id="nomeUsuario"></strong></p>
+
+  <nav aria-label="Menu principal">
+    <ul>
+      <li><a href="index.html">🏠 Início</a></li>
+      <li><a href="principal.html">📅 Nova Reserva</a></li>
+      <li><a href="minhas.html">📌 Minhas Reservas</a></li>
+      <li><a href="estatisticas.html">📊 Estatísticas</a></li>
+      <li><a href="ajuda.html">❓ Ajuda</a></li>
+      <li><a href="perfil.html" class="active">👤 Perfil</a></li>
+      <li><a href="#" onclick="logout()">🚪 Sair</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <section id="perfil">
+    <header>
+      <h2>👤 Meu Perfil</h2>
+      <p>Visualize e edite suas informações</p>
+    </header>
+
+    <form id="form-perfil" novalidate>
+      <fieldset>
+        <legend>Informações Pessoais</legend>
+
+        <label for="nome-perfil">Nome</label>
+        <input type="text" id="nome-perfil" required>
+
+        <label for="email-perfil">Email</label>
+        <input type="email" id="email-perfil" required>
+
+        <label for="tel-perfil">Telefone</label>
+        <input type="tel" id="tel-perfil" required maxlength="9" placeholder="Ex: 912345678">
+      </fieldset>
+
+      <fieldset>
+        <legend>Alterar Senha</legend>
+
+        <label for="senha-perfil">Nova Senha</label>
+        <input type="password" id="senha-perfil" minlength="6">
+
+        <label for="confirmar-perfil">Confirmar Senha</label>
+        <input type="password" id="confirmar-perfil" minlength="6">
+      </fieldset>
+
+      <button type="submit">💾 Salvar Alterações</button>
+    </form>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>&copy; 2026 Plataforma de Reservas Online</p>
+  <p>Desenvolvimento de Aplicações Web I</p>
+</footer>
+
+
+ <script src="global.js"></script>
+<script src="perfil.js"></script>
+
+</body>
+</html>
